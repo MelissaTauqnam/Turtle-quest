@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>$DONUT - Motivation Token</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;600;700;800;900&family=Boogaloo&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --pink: #ff2d78;
+      --dark-bg: #130328;
+      --cream: #faf3e8;
+      --dark-card: #0f0c1e;
+      --yellow: #f5c518;
+      --green: #00d15a;
+      --red: #ff2222;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Nunito', sans-serif; overflow-x: hidden; }
+
+    /* ── HEADER ── */
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 14px 40px;
+      display: flex; align-items: center; gap: 36px;
+      background: rgba(13,3,32,0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .logo {
+      color: #fff; font-size: 26px; font-weight: 900;
+      text-decoration: none; letter-spacing: -1px; flex-shrink: 0;
+    }
+    nav { display: flex; gap: 28px; flex: 1; }
+    nav a {
+      color: rgba(255,255,255,0.9); text-decoration: none;
+      font-weight: 700; font-size: 14px; transition: color .2s;
+    }
+    nav a:hover { color: var(--pink); }
+    nav a.active {
+      color: #fff; position: relative;
+    }
+    nav a.active::after {
+      content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+      height: 3px; background: var(--pink); border-radius: 2px;
+    }
+    .header-right { display: flex; align-items: center; gap: 10px; }
+    .icon-btn {
+      width: 40px; height: 40px; background: var(--pink);
+      border-radius: 8px; display: flex; align-items: center;
+      justify-content: center; color: #fff; text-decoration: none;
+      font-size: 17px; transition: opacity .2s; font-weight: 900;
+    }
+    .icon-btn:hover { opacity: .8; }
+    .buy-btn {
+      background: var(--pink); color: #fff; border: none;
+      padding: 10px 22px; border-radius: 8px; font-weight: 900;
+      font-size: 14px; cursor: pointer; text-decoration: none;
+      letter-spacing: .5px; text-transform: uppercase; transition: opacity .2s;
+    }
+    .buy-btn:hover { opacity: .85; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      background: radial-gradient(ellipse at 50% 10%, #5c1d90 0%, #3a0c6e 22%, #1e0448 52%, #0a021e 100%);
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column; align-items: center;
+      padding-top: 80px;
+    }
+
+    /* Planets */
+    .planet { position: absolute; border-radius: 50%; }
+    .p-moon {
+      width: 130px; height: 130px;
+      background: radial-gradient(circle at 38% 32%, #ffe87c 0%, #d4a012 60%, #a87808 100%);
+      box-shadow: inset -18px -18px 35px rgba(0,0,0,.35);
+      left: 48px; top: 38%;
+    }
+    .p-moon::before {
+      content: '';
+      position: absolute; border-radius: 50%;
+      width: 22px; height: 10px; background: rgba(0,0,0,.15);
+      top: 38px; left: 58px;
+      box-shadow: 20px 30px 0 9px rgba(0,0,0,.1), -8px 60px 0 5px rgba(0,0,0,.09), 38px 68px 0 4px rgba(0,0,0,.08);
+    }
+    .p-sm1 {
+      width: 55px; height: 55px;
+      background: radial-gradient(circle at 35% 30%, #c880e8, #7830b0);
+      box-shadow: inset -8px -8px 18px rgba(0,0,0,.3);
+      top: 13%; right: 22%;
+    }
+    .p-sm2 {
+      width: 40px; height: 40px;
+      background: radial-gradient(circle at 35% 30%, #b060d0, #5a1898);
+      top: 38%; left: 18%;
+    }
+    .p-blue {
+      width: 88px; height: 88px;
+      background: radial-gradient(circle at 35% 30%, #60aaff, #1040c0);
+      box-shadow: inset -12px -12px 28px rgba(0,0,0,.4);
+      right: 70px; bottom: 28%;
+    }
+    .p-xs {
+      width: 32px; height: 32px;
+      background: radial-gradient(circle at 35% 30%, #d880f0, #8030b8);
+      top: 50%; right: 13%;
+    }
+    .p-tiny {
+      width: 20px; height: 20px;
+      background: radial-gradient(circle at 35% 30%, #a060d8, #601090);
+      top: 22%; left: 32%;
+    }
+
+    /* Shooting stars */
+    .comet {
+      position: absolute;
+      height: 2px; border-radius: 2px;
+      background: linear-gradient(90deg, transparent, rgba(255,160,220,.95), rgba(255,220,240,.6), transparent);
+      transform-origin: left center;
+      animation: comet linear infinite;
+    }
+    @keyframes comet {
+      0%   { opacity: 0; transform: translateX(0) translateY(0) rotate(-35deg); }
+      10%  { opacity: 1; }
+      90%  { opacity: 1; }
+      100% { opacity: 0; transform: translateX(700px) translateY(400px) rotate(-35deg); }
+    }
+
+    /* Astronauts */
+    .astro {
+      position: absolute; font-size: 90px; line-height: 1;
+      filter: drop-shadow(0 8px 20px rgba(0,0,0,.5));
+    }
+    .astro-l { left: 4%; top: 30%; animation: float1 5s ease-in-out infinite; }
+    .astro-r { right: 4%; top: 24%; animation: float2 5s ease-in-out infinite 1.2s; }
+    @keyframes float1 {
+      0%,100% { transform: translateY(0) rotate(-5deg); }
+      50% { transform: translateY(-22px) rotate(-5deg); }
+    }
+    @keyframes float2 {
+      0%,100% { transform: translateY(0) rotate(6deg); }
+      50% { transform: translateY(-18px) rotate(6deg); }
+    }
+
+    /* Moon base */
+    .moon-base {
+      position: absolute; bottom: -120px; left: 50%; transform: translateX(-50%);
+      width: 1000px; height: 560px; border-radius: 50%;
+      background: radial-gradient(ellipse at 50% 28%, #e0d8f8, #c0b8e8 45%, #a0a0d0 80%);
+      box-shadow: inset 0 -30px 80px rgba(0,0,0,.25);
+    }
+    .moon-base::before {
+      content: '';
+      position: absolute; border-radius: 50%;
+      width: 70px; height: 28px; background: rgba(0,0,0,.1);
+      top: 55px; left: 130px;
+      box-shadow: 220px 90px 0 32px rgba(0,0,0,.08), 480px 25px 0 22px rgba(0,0,0,.07), 640px 110px 0 28px rgba(0,0,0,.09);
+    }
+
+    /* Hero content */
+    .hero-content {
+      position: relative; z-index: 10;
+      display: flex; flex-direction: column; align-items: center;
+      padding-top: 30px; gap: 0;
+    }
+    .badge {
+      background: var(--yellow);
+      color: #1a1108;
+      padding: 8px 22px; border-radius: 50px;
+      font-weight: 900; font-size: 12px;
+      text-transform: uppercase; letter-spacing: 1.5px;
+      margin-bottom: 22px;
+      box-shadow: 0 4px 18px rgba(245,197,24,.45);
+    }
+
+    /* Banners */
+    .banners { display: flex; flex-direction: column; gap: 6px; align-items: center; }
+    .banner {
+      display: flex; align-items: center; gap: 14px;
+      padding: 14px 38px; width: 700px;
+      transform: rotate(-1.8deg);
+      box-shadow: 5px 5px 0 rgba(0,0,0,.22);
+    }
+    .banner-white { background: #fff; }
+    .banner-pink  { background: var(--pink); }
+
+    .banner h1 {
+      font-family: 'Bangers', cursive;
+      font-size: 76px; letter-spacing: 3px; line-height: 1;
+    }
+    .banner-white h1 { color: var(--pink); }
+    .banner-pink  h1 { color: #fff; text-shadow: 3px 3px 0 rgba(0,0,0,.18); }
+
+    /* SVG Arrows */
+    .arr { flex-shrink: 0; }
+
+    /* Donut mascot */
+    .mascot {
+      position: relative; z-index: 20;
+      font-size: 210px; line-height: 1;
+      margin-top: 20px; margin-bottom: -10px;
+      filter: drop-shadow(0 24px 50px rgba(255,45,120,.45));
+      animation: mascot-bounce 3.5s ease-in-out infinite;
+    }
+    @keyframes mascot-bounce {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-12px); }
+    }
+
+    /* ── MAIN CONTENT (cream bg) ── */
+    .cream-wrap { background: var(--cream); }
+
+    .two-col {
+      display: grid; grid-template-columns: 310px 1fr; gap: 28px;
+      max-width: 1100px; margin: 0 auto;
+      padding: 65px 40px 40px;
+    }
+
+    /* Buy card */
+    .buy-card {
+      background: var(--dark-card); border-radius: 20px;
+      padding: 28px; color: #fff;
+    }
+    .buy-card h3 {
+      text-align: center; font-size: 38px; font-weight: 900;
+      letter-spacing: 2px; margin-bottom: 20px;
+    }
+    .ex-btn {
+      width: 100%; padding: 13px 18px;
+      border-radius: 12px; border: none; font-weight: 800;
+      font-size: 15px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      margin-bottom: 10px; text-decoration: none; transition: opacity .2s;
+      letter-spacing: .8px; font-family: 'Nunito', sans-serif;
+    }
+    .ex-btn:hover { opacity: .83; }
+    .btn-ray { background: #7c3aed; color: #fff; }
+    .btn-okx { background: transparent; color: rgba(255,255,255,.75); border: 1px solid rgba(255,255,255,.2); font-size: 14px; }
+    .btn-jup { background: #00c896; color: #fff; }
+    .btn-okx2 { background: #1a1a1a; color: rgba(255,255,255,.7); border: 1px solid rgba(255,255,255,.1); font-size: 13px; }
+
+    /* About card */
+    .about-card {
+      background: #fff; border-radius: 20px;
+      padding: 32px 36px;
+      box-shadow: 0 12px 40px rgba(0,0,0,.08);
+    }
+    .about-card h3 {
+      font-family: 'Bangers', cursive;
+      font-size: 56px; letter-spacing: 5px;
+      color: #1a1a1a; text-align: center;
+      margin-bottom: 18px;
+      -webkit-text-stroke: 1.5px #1a1a1a;
+    }
+    .about-card p { color: #555; line-height: 1.75; font-size: 14.5px; margin-bottom: 22px; }
+
+    .ca-row {
+      display: flex; align-items: center; gap: 10px;
+      background: #f2f2f2; border-radius: 12px;
+      padding: 10px 14px; margin-bottom: 20px;
+    }
+    .ca-icon {
+      width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(135deg, #9945ff, #14f195);
+    }
+    .ca-text {
+      flex: 1; font-family: monospace; font-size: 11.5px;
+      color: #333; word-break: break-all;
+    }
+    .copy-btn {
+      background: var(--pink); border: none;
+      border-radius: 8px; width: 34px; height: 34px;
+      cursor: pointer; display: flex; align-items: center;
+      justify-content: center; color: #fff; font-size: 14px; flex-shrink: 0;
+    }
+    .htb-btn {
+      background: var(--pink); color: #fff;
+      border: none; padding: 13px 26px; border-radius: 50px;
+      font-weight: 900; font-size: 13px; cursor: pointer;
+      text-transform: uppercase; letter-spacing: 1px;
+      text-decoration: none; display: inline-block; transition: opacity .2s;
+      font-family: 'Nunito', sans-serif;
+    }
+    .htb-btn:hover { opacity: .85; }
+
+    /* Chart */
+    .chart-wrap {
+      max-width: 1100px; margin: 0 auto; padding: 0 40px 60px;
+    }
+    .chart-card {
+      background: var(--dark-card); border-radius: 20px;
+      padding: 30px; text-align: center;
+    }
+    .chart-card h3 {
+      color: #fff; font-size: 30px; font-weight: 900;
+      letter-spacing: 3px; margin-bottom: 20px;
+    }
+    .chart-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .chart-btn {
+      display: flex; align-items: center; gap: 10px;
+      padding: 13px 28px; border-radius: 12px; border: none;
+      font-weight: 900; font-size: 14px; cursor: pointer;
+      text-decoration: none; transition: opacity .2s; letter-spacing: .8px;
+      font-family: 'Nunito', sans-serif;
+    }
+    .chart-btn:hover { opacity: .85; }
+    .btn-dex { background: #16182a; color: #fff; border: 1px solid rgba(255,255,255,.12); }
+    .btn-dtool { background: #f0f0f0; color: #111; }
+
+    /* ── MOTIVATION SECTION ── */
+    #motivation {
+      background: #f7ede0; padding: 80px 40px;
+    }
+    .motiv-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+    }
+    .nokia-side { text-align: center; }
+    .nokia-label {
+      background: linear-gradient(135deg, #ff2d78, #cc0055);
+      color: #fff; padding: 16px 22px; border-radius: 12px;
+      font-weight: 900; font-size: 20px; line-height: 1.35;
+      display: inline-block; transform: rotate(2deg);
+      margin-bottom: 28px;
+      box-shadow: 0 8px 28px rgba(255,45,120,.38);
+    }
+    .nokia-emoji { font-size: 130px; filter: drop-shadow(0 18px 32px rgba(0,0,0,.22)); }
+
+    /* Polaroids */
+    .polaroids {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 22px;
+    }
+    .polaroid {
+      background: #fff;
+      padding: 14px 14px 42px;
+      box-shadow: 0 8px 28px rgba(0,0,0,.15);
+      border-radius: 3px;
+      transform: rotate(var(--r, 2deg));
+    }
+    .polaroid-img {
+      width: 100%; aspect-ratio: 1;
+      background: linear-gradient(135deg, #ff69b4, #cc44aa);
+      border-radius: 2px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 64px;
+    }
+    .polaroid-cap {
+      margin-top: 10px; text-align: center;
+      font-weight: 800; font-size: 13px; color: #444;
+    }
+
+    /* ── $DONUT PLAN ── */
+    #donut-plan { background: linear-gradient(160deg, #fff0f8, #ffe0ef); padding: 80px 40px; }
+    .plan-inner { max-width: 1100px; margin: 0 auto; }
+    .plan-inner h2 {
+      font-family: 'Bangers', cursive; font-size: 88px;
+      color: var(--pink); letter-spacing: 6px; margin-bottom: 8px;
+    }
+    .plan-sub { font-size: 18px; color: #666; margin-bottom: 50px; font-weight: 600; }
+    .plan-flex { display: flex; align-items: center; gap: 50px; flex-wrap: wrap; }
+    .plan-list { flex: 1; min-width: 280px; display: flex; flex-direction: column; gap: 22px; }
+    .plan-row { display: flex; flex-direction: column; gap: 4px; }
+    .plan-lbl { font-weight: 700; font-size: 12px; color: #bbb; text-transform: uppercase; letter-spacing: 1px; }
+    .plan-val { font-weight: 900; font-size: 20px; color: #222; }
+    .plan-mascot {
+      font-size: 180px;
+      filter: drop-shadow(0 18px 35px rgba(255,45,120,.3));
+      animation: mascot-bounce 3.5s ease-in-out infinite 0.8s;
+    }
+
+    /* ── ROADMAP ── */
+    #roadmap { background: var(--cream); padding: 80px 40px; }
+    .sec-inner { max-width: 1100px; margin: 0 auto; }
+    .sec-title {
+      font-family: 'Bangers', cursive; font-size: 76px;
+      color: var(--pink); letter-spacing: 6px;
+      text-align: center; margin-bottom: 55px;
+    }
+    .phases { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .phase {
+      background: #fff; border-radius: 16px;
+      padding: 24px; box-shadow: 0 8px 28px rgba(0,0,0,.07);
+    }
+    .phase-tag {
+      background: var(--yellow); color: #1a1a1a;
+      padding: 4px 13px; border-radius: 20px;
+      font-weight: 900; font-size: 11px;
+      display: inline-block; margin-bottom: 14px;
+    }
+    .phase h4 {
+      font-weight: 900; font-size: 15px;
+      text-transform: uppercase; letter-spacing: 1px;
+      color: #222; margin-bottom: 12px;
+    }
+    .phase ul { list-style: none; }
+    .phase ul li {
+      color: #555; font-size: 13.5px;
+      padding: 4px 0; display: flex; gap: 6px; align-items: flex-start;
+    }
+    .phase ul li::before { content: '•'; color: var(--pink); font-weight: 900; flex-shrink: 0; }
+
+    /* ── TOKENOMICS ── */
+    #tokenomics {
+      background: linear-gradient(180deg, #130328 0%, #2a0b55 100%);
+      padding: 80px 40px;
+    }
+    .tok-inner { max-width: 1100px; margin: 0 auto; text-align: center; }
+    .tok-inner .sec-title { color: #fff; }
+    .supply-lbl { color: rgba(255,255,255,.65); font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; }
+    .supply-num {
+      background: var(--yellow); color: #1a1108;
+      padding: 12px 30px; border-radius: 12px;
+      font-weight: 900; font-size: 32px;
+      display: inline-block; letter-spacing: 2px; margin-bottom: 52px;
+    }
+    .tok-flex { display: flex; align-items: center; justify-content: center; gap: 70px; flex-wrap: wrap; }
+    .donut-chart-wrap { position: relative; flex-shrink: 0; width: 280px; height: 280px; }
+    .donut-chart {
+      width: 100%; height: 100%; border-radius: 50%;
+      background: conic-gradient(
+        #ff2d78   0deg  79deg,
+        #7c3aed  79deg 158deg,
+        #00c896 158deg 237deg,
+        #f5c518 237deg 302deg,
+        #ff6b35 302deg 360deg
+      );
+    }
+    .donut-hole {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 118px; height: 118px;
+      background: #130328; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 48px; z-index: 1;
+    }
+    .tok-legend { display: flex; flex-direction: column; gap: 16px; text-align: left; }
+    .leg-item { display: flex; align-items: center; gap: 12px; }
+    .leg-dot { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; }
+    .leg-name { color: #fff; font-weight: 700; font-size: 15px; }
+    .leg-pct  { color: rgba(255,255,255,.5); font-size: 13px; }
+
+    /* ── GIVEAWAYS ── */
+    #giveaways { background: var(--cream); padding: 80px 40px; }
+    .give-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 10px;
+    }
+    .give-card {
+      background: #fff; border-radius: 18px; padding: 32px 24px;
+      text-align: center; box-shadow: 0 8px 28px rgba(0,0,0,.07);
+    }
+    .give-card .ico { font-size: 52px; margin-bottom: 14px; }
+    .give-card h4 { font-weight: 900; font-size: 18px; margin-bottom: 10px; }
+    .give-card p { color: #666; font-size: 14px; line-height: 1.65; }
+
+    /* ── CHARITY ── */
+    #charity {
+      background: linear-gradient(135deg, #ff2d78, #c4004a);
+      padding: 80px 40px; text-align: center; color: #fff;
+    }
+    #charity .sec-title { color: #fff; }
+    #charity p { font-size: 19px; max-width: 680px; margin: 0 auto 44px; line-height: 1.75; }
+    .charity-grid { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; }
+    .charity-card {
+      background: rgba(255,255,255,.18); backdrop-filter: blur(10px);
+      border-radius: 16px; padding: 26px 34px; min-width: 190px;
+      font-weight: 900; font-size: 18px;
+    }
+    .charity-card .ico { font-size: 42px; margin-bottom: 10px; }
+
+    /* ── FAQ ── */
+    #faq { background: var(--cream); padding: 80px 40px; }
+    .faq-list { max-width: 820px; margin: 0 auto; }
+    .faq-item {
+      background: #fff; border-radius: 14px;
+      margin-bottom: 12px; overflow: hidden;
+      box-shadow: 0 4px 18px rgba(0,0,0,.06);
+    }
+    .faq-q {
+      width: 100%; padding: 20px 24px; background: none; border: none;
+      text-align: left; font-weight: 800; font-size: 16px; color: #1a1a1a;
+      cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+      font-family: 'Nunito', sans-serif;
+    }
+    .faq-q .ico { color: var(--pink); font-size: 22px; transition: transform .3s; font-weight: 900; }
+    .faq-a {
+      max-height: 0; overflow: hidden; padding: 0 24px;
+      color: #555; font-size: 14.5px; line-height: 1.75;
+      transition: max-height .35s ease, padding .35s ease;
+    }
+    .faq-a.open { max-height: 300px; padding: 0 24px 20px; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0a0714; padding: 44px 40px;
+      text-align: center; color: rgba(255,255,255,.5);
+    }
+    footer .logo { font-size: 38px; margin-bottom: 22px; display: block; }
+    .foot-links {
+      display: flex; justify-content: center; gap: 28px;
+      margin-bottom: 22px; flex-wrap: wrap;
+    }
+    .foot-links a {
+      color: rgba(255,255,255,.55); text-decoration: none;
+      font-weight: 700; font-size: 13.5px; transition: color .2s;
+    }
+    .foot-links a:hover { color: var(--pink); }
+    footer p { font-size: 12.5px; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .two-col { grid-template-columns: 1fr; }
+      .phases { grid-template-columns: 1fr 1fr; }
+      .motiv-inner { grid-template-columns: 1fr; }
+      .plan-flex { justify-content: center; }
+      .give-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 620px) {
+      header { padding: 12px 16px; gap: 12px; }
+      nav { display: none; }
+      .banner { width: 90vw; }
+      .banner h1 { font-size: 42px; }
+      .mascot { font-size: 140px; }
+      .sec-title { font-size: 52px; }
+      .phases { grid-template-columns: 1fr; }
+      .tok-flex { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header>
+  <a href="#" class="logo">$DONUT</a>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#roadmap" class="active">Roadmap</a>
+    <a href="#tokenomics">Tokenomics</a>
+    <a href="#giveaways">Giveaways</a>
+    <a href="#charity">Charity</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <div class="header-right">
+    <a href="#" class="icon-btn" title="Telegram">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+      </svg>
+    </a>
+    <a href="#" class="icon-btn" title="X / Twitter" style="font-size:15px; font-weight:900; font-family:serif; letter-spacing:-1px;">𝕏</a>
+    <a href="#" class="buy-btn">BUY NOW</a>
+  </div>
+</header>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <!-- Planets -->
+  <div class="planet p-moon"></div>
+  <div class="planet p-sm1"></div>
+  <div class="planet p-sm2"></div>
+  <div class="planet p-blue"></div>
+  <div class="planet p-xs"></div>
+  <div class="planet p-tiny"></div>
+
+  <!-- Shooting stars (generated by JS) -->
+
+  <!-- Astronauts -->
+  <span class="astro astro-l">👨‍🚀</span>
+  <span class="astro astro-r">👨‍🚀</span>
+
+  <!-- Content -->
+  <div class="hero-content">
+    <div class="badge">#MOTIVATION TOKEN</div>
+
+    <div class="banners">
+      <!-- Banner 1 -->
+      <div class="banner banner-white">
+        <h1>MARKET GOES DOWN</h1>
+        <svg class="arr" width="72" height="72" viewBox="0 0 100 100">
+          <polygon points="50,5 80,42 63,42 63,95 37,95 37,42 20,42" fill="#ff2222" transform="rotate(45,50,50)"/>
+        </svg>
+      </div>
+      <!-- Banner 2 -->
+      <div class="banner banner-pink">
+        <h1>DONUT GOES UP</h1>
+        <svg class="arr" width="72" height="72" viewBox="0 0 100 100">
+          <polygon points="50,5 80,42 63,42 63,95 37,95 37,42 20,42" fill="#00d15a" transform="rotate(-45,50,50)"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Mascot -->
+    <div class="mascot">🍩</div>
+  </div>
+
+  <!-- Moon ground -->
+  <div class="moon-base"></div>
+</section>
+
+<!-- ── BUY + ABOUT + CHART ── -->
+<div class="cream-wrap">
+  <div class="two-col" id="about">
+    <!-- BUY -->
+    <div class="buy-card">
+      <h3>BUY</h3>
+      <a href="#" class="ex-btn btn-ray">
+        <svg width="18" height="18" viewBox="0 0 32 32" fill="white"><circle cx="16" cy="16" r="14" fill="#7c3aed"/><text x="8" y="21" font-size="14" fill="white" font-weight="900" font-family="sans-serif">R</text></svg>
+        RAYDIUM
+      </a>
+      <a href="#" class="ex-btn btn-okx">
+        <span style="font-weight:900;font-size:12px;">OKX</span> OKX DEX
+      </a>
+      <a href="#" class="ex-btn btn-jup">
+        <svg width="18" height="18" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#00c896"/><text x="9" y="21" font-size="14" fill="white" font-weight="900" font-family="sans-serif">J</text></svg>
+        JUPITER
+      </a>
+      <a href="#" class="ex-btn btn-okx2">OKX DEX</a>
+      <a href="#" class="ex-btn btn-okx2">OKX DEX</a>
+      <a href="#" class="ex-btn btn-okx2">OKX DEX</a>
+    </div>
+
+    <!-- ABOUT -->
+    <div class="about-card">
+      <h3>ABOUT</h3>
+      <p>$DONUT is a motivation-driven meme token built on the idea that mindset matters — even when the market goes down. We combine crypto culture, humor, fitness energy, and a strong community to create something that keeps you going no matter what the charts say.</p>
+      <div class="ca-row">
+        <div class="ca-icon"></div>
+        <div class="ca-text">FtqVHy0Ea3nKTzNsrGDmWDQYyKXVUrFfGQWq9Cy6pumo</div>
+        <button class="copy-btn" title="Copy" onclick="copyCA()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+        </button>
+      </div>
+      <a href="#" class="htb-btn">HOW TO BUY?</a>
+    </div>
+  </div>
+
+  <!-- CHART -->
+  <div class="chart-wrap">
+    <div class="chart-card">
+      <h3>CHART</h3>
+      <div class="chart-btns">
+        <a href="#" class="chart-btn btn-dex">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          DEXSCREENER
+        </a>
+        <a href="#" class="chart-btn btn-dtool">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          DEXTOOLS
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── MOTIVATION ── -->
+<section id="motivation">
+  <div class="motiv-inner">
+    <div class="nokia-side">
+      <div class="nokia-label">OUR MOTIVATION IS<br>STRONGER THAN<br>THE NOKIA 3310</div>
+      <div class="nokia-emoji">📱</div>
+    </div>
+    <div class="polaroids">
+      <div class="polaroid" style="--r:-3deg;">
+        <div class="polaroid-img">🏋️</div>
+        <div class="polaroid-cap">Day 1</div>
+      </div>
+      <div class="polaroid" style="--r:2.5deg;">
+        <div class="polaroid-img">🍩</div>
+        <div class="polaroid-cap">Fuel</div>
+      </div>
+      <div class="polaroid" style="--r:1.5deg;">
+        <div class="polaroid-img">💪</div>
+        <div class="polaroid-cap">No pain no gain</div>
+      </div>
+      <div class="polaroid" style="--r:-2deg;">
+        <div class="polaroid-img">🚀</div>
+        <div class="polaroid-cap">Moon bound</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── $DONUT PLAN ── -->
+<section id="donut-plan">
+  <div class="plan-inner">
+    <h2>$DONUT PLAN</h2>
+    <p class="plan-sub">It's about improving motivation, health, and life success!</p>
+    <div class="plan-flex">
+      <div class="plan-list">
+        <div class="plan-row">
+          <div class="plan-lbl">Dream</div>
+          <div class="plan-val">🏎️ Sports car &amp; lambo</div>
+        </div>
+        <div class="plan-row">
+          <div class="plan-lbl">Goal</div>
+          <div class="plan-val">🌙 To the Moon</div>
+        </div>
+        <div class="plan-row">
+          <div class="plan-lbl">Mindset</div>
+          <div class="plan-val">💪 Never Give Up</div>
+        </div>
+        <div class="plan-row">
+          <div class="plan-lbl">Fuel</div>
+          <div class="plan-val">🍩 Always a Donut</div>
+        </div>
+      </div>
+      <div class="plan-mascot">🍩</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ROADMAP ── -->
+<section id="roadmap">
+  <div class="sec-inner">
+    <h2 class="sec-title">ROADMAP</h2>
+    <div class="phases">
+      <div class="phase">
+        <span class="phase-tag">Phase 1</span>
+        <h4>LAUNCH</h4>
+        <ul>
+          <li>Token deployment on Solana</li>
+          <li>Website launch</li>
+          <li>Community building</li>
+          <li>Social media setup</li>
+          <li>Initial marketing push</li>
+        </ul>
+      </div>
+      <div class="phase">
+        <span class="phase-tag">Phase 2</span>
+        <h4>GROWTH</h4>
+        <ul>
+          <li>CEX listings</li>
+          <li>Influencer partnerships</li>
+          <li>Giveaway campaigns</li>
+          <li>Community expansion</li>
+          <li>Meme competitions</li>
+        </ul>
+      </div>
+      <div class="phase">
+        <span class="phase-tag">Phase 3</span>
+        <h4>CONSISTENCY</h4>
+        <ul>
+          <li>NFT collection drop</li>
+          <li>Staking platform</li>
+          <li>Brand partnerships</li>
+          <li>Charity initiatives</li>
+          <li>Mobile app launch</li>
+        </ul>
+      </div>
+      <div class="phase">
+        <span class="phase-tag">Phase 4</span>
+        <h4>REWARDS</h4>
+        <ul>
+          <li>DAO governance launch</li>
+          <li>Major exchange listings</li>
+          <li>Global fitness challenges</li>
+          <li>Token burn events</li>
+          <li>Ecosystem expansion</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TOKENOMICS ── -->
+<section id="tokenomics">
+  <div class="tok-inner">
+    <h2 class="sec-title" style="color:#fff;">TOKENOMICS</h2>
+    <p class="supply-lbl">TOTAL SUPPLY</p>
+    <div class="supply-num">999,990,000</div>
+    <div class="tok-flex">
+      <div class="donut-chart-wrap">
+        <div class="donut-chart"></div>
+        <div class="donut-hole">🍩</div>
+      </div>
+      <div class="tok-legend">
+        <div class="leg-item">
+          <div class="leg-dot" style="background:#ff2d78;"></div>
+          <div><div class="leg-name">Liquidity Pool</div><div class="leg-pct">22%</div></div>
+        </div>
+        <div class="leg-item">
+          <div class="leg-dot" style="background:#7c3aed;"></div>
+          <div><div class="leg-name">Marketing</div><div class="leg-pct">22%</div></div>
+        </div>
+        <div class="leg-item">
+          <div class="leg-dot" style="background:#00c896;"></div>
+          <div><div class="leg-name">Community</div><div class="leg-pct">22%</div></div>
+        </div>
+        <div class="leg-item">
+          <div class="leg-dot" style="background:#f5c518;"></div>
+          <div><div class="leg-name">Development</div><div class="leg-pct">22%</div></div>
+        </div>
+        <div class="leg-item">
+          <div class="leg-dot" style="background:#ff6b35;"></div>
+          <div><div class="leg-name">Charity</div><div class="leg-pct">12%</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── GIVEAWAYS ── -->
+<section id="giveaways">
+  <div class="sec-inner">
+    <h2 class="sec-title">GIVEAWAYS</h2>
+    <div class="give-grid">
+      <div class="give-card">
+        <div class="ico">🎁</div>
+        <h4>Weekly Drop</h4>
+        <p>Every week we give away $DONUT tokens to our most active community members.</p>
+      </div>
+      <div class="give-card">
+        <div class="ico">🏆</div>
+        <h4>Meme Contest</h4>
+        <p>Monthly meme competition with big token prizes for the most creative donuts.</p>
+      </div>
+      <div class="give-card">
+        <div class="ico">💎</div>
+        <h4>NFT Airdrop</h4>
+        <p>Exclusive donut NFTs airdropped to early community members and holders.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CHARITY ── -->
+<section id="charity">
+  <div class="sec-inner" style="text-align:center;">
+    <h2 class="sec-title" style="color:#fff;">CHARITY</h2>
+    <p>We believe in giving back. A portion of every transaction goes toward fitness and health initiatives around the world. Because when the market goes down, we lift each other up.</p>
+    <div class="charity-grid">
+      <div class="charity-card"><div class="ico">🏋️</div>Fitness Programs</div>
+      <div class="charity-card"><div class="ico">🧠</div>Mental Health</div>
+      <div class="charity-card"><div class="ico">🌍</div>Community Support</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FAQ ── -->
+<section id="faq">
+  <div class="sec-inner">
+    <h2 class="sec-title" style="text-align:center;">FAQ</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">What is $DONUT? <span class="ico">+</span></button>
+        <div class="faq-a">$DONUT is a motivation-driven meme token on the Solana blockchain, built on the idea that mindset matters even when the market goes down.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">How can I buy $DONUT? <span class="ico">+</span></button>
+        <div class="faq-a">You can buy $DONUT on Raydium, Jupiter, or OKX DEX. Simply connect your Solana wallet and swap using the official contract address listed above.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">What is the total supply? <span class="ico">+</span></button>
+        <div class="faq-a">The total supply of $DONUT is 999,990,000 tokens, distributed across liquidity, community, marketing, development, and charity.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Is $DONUT safe? <span class="ico">+</span></button>
+        <div class="faq-a">$DONUT is built on Solana with a transparent team. Liquidity is locked and the project is community-driven. Always do your own research (DYOR).</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">What is the charity allocation used for? <span class="ico">+</span></button>
+        <div class="faq-a">The 12% charity portion funds fitness programs, mental health initiatives, and community support causes around the world.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <a href="#" class="logo">$DONUT</a>
+  <div class="foot-links">
+    <a href="#about">About</a>
+    <a href="#roadmap">Roadmap</a>
+    <a href="#tokenomics">Tokenomics</a>
+    <a href="#giveaways">Giveaways</a>
+    <a href="#charity">Charity</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <p>© 2024 $DONUT. All rights reserved. Not financial advice. DYOR.</p>
+</footer>
+
+<script>
+  /* ── Star generation ── */
+  const hero = document.getElementById('hero');
+  for (let i = 0; i < 160; i++) {
+    const s = document.createElement('div');
+    const sz = Math.random() * 2.2 + 0.6;
+    s.style.cssText = `
+      position:absolute;
+      width:${sz}px; height:${sz}px;
+      background:white; border-radius:50%;
+      top:${Math.random() * 100}%;
+      left:${Math.random() * 100}%;
+      opacity:${(Math.random() * 0.6 + 0.3).toFixed(2)};
+      animation: twinkle ${(Math.random() * 3 + 2).toFixed(1)}s ease-in-out infinite;
+      animation-delay:${(Math.random() * 4).toFixed(1)}s;
+      pointer-events:none;
+    `;
+    hero.appendChild(s);
+  }
+
+  /* ── Shooting stars ── */
+  const cometData = [
+    { w:200, top:'18%', left:'5%',  dur:'3.8s', delay:'0s'   },
+    { w:160, top:'35%', left:'20%', dur:'5s',   delay:'2.1s' },
+    { w:240, top:'12%', left:'55%', dur:'4.2s', delay:'1.4s' },
+    { w:130, top:'55%', left:'8%',  dur:'6s',   delay:'3.3s' },
+    { w:200, top:'8%',  left:'75%', dur:'4.8s', delay:'0.8s' },
+  ];
+  cometData.forEach(c => {
+    const el = document.createElement('div');
+    el.className = 'comet';
+    el.style.cssText = `width:${c.w}px; top:${c.top}; left:${c.left}; animation-duration:${c.dur}; animation-delay:${c.delay};`;
+    hero.appendChild(el);
+  });
+
+  /* ── Twinkle keyframe ── */
+  const styleEl = document.createElement('style');
+  styleEl.textContent = `
+    @keyframes twinkle {
+      0%,100% { opacity:.25; transform:scale(.8); }
+      50%      { opacity:.9;  transform:scale(1.2); }
+    }
+  `;
+  document.head.appendChild(styleEl);
+
+  /* ── FAQ toggle ── */
+  function toggleFaq(btn) {
+    const ans  = btn.nextElementSibling;
+    const ico  = btn.querySelector('.ico');
+    const open = ans.classList.contains('open');
+    document.querySelectorAll('.faq-a').forEach(a => a.classList.remove('open'));
+    document.querySelectorAll('.faq-q .ico').forEach(i => { i.textContent = '+'; });
+    if (!open) { ans.classList.add('open'); ico.textContent = '−'; }
+  }
+
+  /* ── Copy CA ── */
+  function copyCA() {
+    const addr = document.querySelector('.ca-text').textContent.trim();
+    navigator.clipboard.writeText(addr).then(() => {
+      const btn = document.querySelector('.copy-btn');
+      btn.style.background = '#00c896';
+      setTimeout(() => { btn.style.background = 'var(--pink)'; }, 1200);
+    });
+  }
+</script>
+</body>
+</html>
